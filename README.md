@@ -42,3 +42,4 @@ docker compose ps
 - [pro3](pro03-deploy/) — развернуть последний релиз и проверить VERSION
 - [pro4](pro04-permissions/) — проверить права developer на загрузку и удаление
 - [pro5](pro05-secrets/) — проверить передачу пароля через окружение и netrc
+- [pro6](pro06-remote/) — измерить загрузку JUnit через кэш Maven Central
