@@ -31,3 +31,4 @@ docker compose ps
 - [task10](task10-verify/) — сравнить SHA-256 до и после изменения файла
 - [task11](task11-new-version/) — выпустить версию 1.0.1 рядом с 1.0.0
 - [task12](task12-file-info/) — получить метаданные файла и список версий
+- [task13](task13-pipe/) — извлечь уникальную SHA-256 конвейером Bash
