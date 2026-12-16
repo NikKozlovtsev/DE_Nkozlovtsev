@@ -45,3 +45,4 @@ docker compose ps
 - [pro6](pro06-remote/) — измерить загрузку JUnit через кэш Maven Central
 - [pro7](pro07-virtual/) — проверить загрузку JUnit через виртуальный myapp-all
 - [pro8](pro08-promotion/) — перенести проверенный архив из dev в prod без пересборки
+- [pro9](pro09-pipeline/) — связать публикацию с деплоем и проверкой версии
