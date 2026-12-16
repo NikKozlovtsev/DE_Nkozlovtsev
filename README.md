@@ -23,3 +23,4 @@ docker compose ps
 - [task2](task02-health/) — готовность API и интерфейса
 - [task3](task03-login/) — сменить пароль администратора и проверить вход
 - [task4](task04-repo-ui/) — создать локальный репозиторий Generic
+- [task5](task05-repo-api/) — проверить тип репозитория через REST API
