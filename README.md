@@ -24,3 +24,4 @@ docker compose ps
 - [task3](task03-login/) — сменить пароль администратора и проверить вход
 - [task4](task04-repo-ui/) — создать локальный репозиторий Generic
 - [task5](task05-repo-api/) — проверить тип репозитория через REST API
+- [task6](task06-build-app/) — собрать и проверить архив myapp 1.0.0
