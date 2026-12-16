@@ -27,3 +27,4 @@ docker compose ps
 - [task6](task06-build-app/) — собрать и проверить архив myapp 1.0.0
 - [task7](task07-upload/) — опубликовать архив 1.0.0 в myapp-local
 - [task8](task08-ui-artifact/) — сверить контрольные суммы в интерфейсе
+- [task9](task09-download/) — скачать и проверить содержимое архива

@@ -1,0 +1,4 @@
+-rw-r--r--@ 1 nik  staff  411 Dec 17 01:57 myapp-1.0.0.tar.gz
+./
+./VERSION
+./main.py
