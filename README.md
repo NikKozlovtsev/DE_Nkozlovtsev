@@ -46,3 +46,29 @@ docker compose ps
 - [pro7](pro07-virtual/) — проверить загрузку JUnit через виртуальный myapp-all
 - [pro8](pro08-promotion/) — перенести проверенный архив из dev в prod без пересборки
 - [pro9](pro09-pipeline/) — связать публикацию с деплоем и проверкой версии
+- [pro10](pro10-ci/) — проверка и публикация в GitHub Actions
+
+## Проверки
+
+```bash
+./pro10-ci/check.sh                       # локально, без сети и паролей
+shellcheck task*/*.sh pro*/*.sh           # если установлен ShellCheck
+actionlint .github/workflows/publish.yml  # если установлен actionlint
+```
+
+Для проверки на [стенде](http://localhost:8082/ui/) я сначала прохожу task3–task4. После pro1 старые версии удалены, поэтому для повтора task9–task15 нужно снова опубликовать обе сборки.
+
+```bash
+# В Bash
+read -rs -p "Пароль admin: " ART_PASSWORD
+export ART_PASSWORD
+./task05-repo-api/list.sh
+./task06-build-app/build.sh
+./task07-upload/upload.sh
+./task09-download/download.sh
+./task10-verify/verify.sh
+./task11-new-version/release.sh
+./task14-checksum/checked-upload.sh
+./task15-aql/search.sh
+./pro09-pipeline/pipeline.sh 1.3.0
+```

@@ -1,0 +1,46 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Проверить скрипты и результаты заданий
+        run: ./pro10-ci/check.sh
+
+      - name: Упаковать приложение
+        run: |
+          cp -R pro02-publish/myapp myapp
+          echo "$GITHUB_RUN_NUMBER" > myapp/VERSION
+          tar -czf "myapp-$GITHUB_RUN_NUMBER.tar.gz" -C myapp .
+          tar -tzf "myapp-$GITHUB_RUN_NUMBER.tar.gz"
+
+      - name: Опубликовать в Artifactory
+        env:
+          ART_URL: ${{ secrets.ART_URL }}
+          ART_USER: ${{ secrets.ART_USER }}
+          ART_PASSWORD: ${{ secrets.ART_PASSWORD }}
+        run: |
+          if [[ -z "$ART_URL$ART_USER$ART_PASSWORD" ]]; then
+            echo "::notice::Стенд не настроен. Публикация пропущена."
+            exit 0
+          fi
+          : "${ART_URL:?Задайте ART_URL}" "${ART_USER:?Задайте ART_USER}" "${ART_PASSWORD:?Задайте ART_PASSWORD}"
+          file="myapp-$GITHUB_RUN_NUMBER.tar.gz"
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -u "$ART_USER:$ART_PASSWORD" \
+            -T "$file" "${ART_URL%/}/myapp-local/myapp/$GITHUB_RUN_NUMBER/$file")
+          if [[ $code != 201 ]]; then
+            echo "Ошибка публикации: HTTP $code" >&2
+            exit 1
+          fi
+          echo "Опубликовано: $file (HTTP $code)"
