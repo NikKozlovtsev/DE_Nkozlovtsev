@@ -14,8 +14,10 @@ test -f .env || (umask 077; echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .
 docker compose config -q
 docker compose up -d
 docker compose ps
+./task02-health/check.sh
 ```
 
 ## ДЗ 1
 
 - [task1](task01-run/) — запуск стенда
+- [task2](task02-health/) — готовность API и интерфейса
