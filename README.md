@@ -28,3 +28,4 @@ docker compose ps
 - [task7](task07-upload/) — опубликовать архив 1.0.0 в myapp-local
 - [task8](task08-ui-artifact/) — сверить контрольные суммы в интерфейсе
 - [task9](task09-download/) — скачать и проверить содержимое архива
+- [task10](task10-verify/) — сравнить SHA-256 до и после изменения файла
