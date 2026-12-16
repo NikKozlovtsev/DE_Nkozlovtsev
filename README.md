@@ -25,3 +25,4 @@ docker compose ps
 - [task4](task04-repo-ui/) — создать локальный репозиторий Generic
 - [task5](task05-repo-api/) — проверить тип репозитория через REST API
 - [task6](task06-build-app/) — собрать и проверить архив myapp 1.0.0
+- [task7](task07-upload/) — опубликовать архив 1.0.0 в myapp-local
