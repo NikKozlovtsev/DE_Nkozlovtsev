@@ -1,0 +1,2 @@
+./pro02-publish/publish.sh: line 7: ART_PASSWORD: Задайте переменную ART_PASSWORD
+Код выхода: 1

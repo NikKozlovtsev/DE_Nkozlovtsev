@@ -4,7 +4,8 @@ cd "$(dirname "$0")"
 
 version=${1:?Использование: ./publish.sh <версия>}
 url=${ART_URL:-http://localhost:8081/artifactory}
-auth="${ART_USER:-admin}:${ART_PASSWORD:?Задайте ART_PASSWORD}"
+PASSWORD="${ART_PASSWORD:?Задайте переменную ART_PASSWORD}"
+auth="${ART_USER:-admin}:$PASSWORD"
 if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     echo "Неверный формат версии: $version" >&2
     exit 1
