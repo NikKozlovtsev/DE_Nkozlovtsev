@@ -21,3 +21,4 @@ docker compose ps
 
 - [task1](task01-run/) — запуск стенда
 - [task2](task02-health/) — готовность API и интерфейса
+- [task3](task03-login/) — сменить пароль администратора и проверить вход
