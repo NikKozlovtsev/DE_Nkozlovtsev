@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.netrc
+deploy/
+*.tar.gz
+__pycache__/

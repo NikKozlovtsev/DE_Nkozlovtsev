@@ -1,0 +1,21 @@
+# JFrog Artifactory
+
+Две лабораторные работы по курсу «Инструменты промышленной разработки». В каталогах заданий лежат скрипты, вывод команд и снимки экрана.
+
+[Условия и стартовые файлы](https://github.com/vladoky/artifactory-lab-students/tree/2d0aabcf80079340dd1a598292f8c48ec0d40d64)
+
+## Запуск
+
+Нужны Docker Compose, Bash, curl, jq, tar, shasum и Python 3. Команды запускаю из корня проекта.
+
+```bash
+# Создаю .env один раз, до первого запуска PostgreSQL
+test -f .env || (umask 077; echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env)
+docker compose config -q
+docker compose up -d
+docker compose ps
+```
+
+## ДЗ 1
+
+- [task1](task01-run/) — запуск стенда
